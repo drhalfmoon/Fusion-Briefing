@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: fusion-pulse
+    runtime: docker
+    plan: starter
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    disk:
+      name: fusion-pulse-data
+      mountPath: /app/data
+      sizeGB: 1
+    envVars:
+      - key: DATABASE_URL
+        value: sqlite:////app/data/fusion_pulse.db
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: GEMINI_FAST_MODEL
+        value: gemini-2.5-flash
+      - key: APP_USERNAME
+        value: admin
+      - key: APP_PASSWORD
+        sync: false
+      - key: CRON_HOUR
+        value: "8"
+      - key: CRON_MINUTE
+        value: "0"
+      - key: TIMEZONE
+        value: America/New_York
+      - key: LOOKBACK_HOURS
+        value: "48"
+      - key: MOCK_MODE
+        value: "false"
