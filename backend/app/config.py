@@ -38,6 +38,9 @@ class Settings(BaseSettings):
 
     cron_hour: int = 8
     cron_minute: int = 0
+    weekly_cron_day: str = "sun"
+    weekly_cron_hour: int = 20
+    weekly_cron_minute: int = 0
     timezone: str = "UTC"
 
     lookback_hours: int = 48

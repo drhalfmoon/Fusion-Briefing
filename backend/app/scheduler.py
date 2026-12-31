@@ -38,19 +38,37 @@ def start_scheduler() -> BackgroundScheduler:
         tz = ZoneInfo("UTC")
 
     _scheduler = BackgroundScheduler(timezone=tz)
-    trigger = CronTrigger(hour=settings.cron_hour, minute=settings.cron_minute, timezone=tz)
+    daily_trigger = CronTrigger(hour=settings.cron_hour, minute=settings.cron_minute, timezone=tz)
     _scheduler.add_job(
         _scheduled_briefing_job,
-        trigger=trigger,
+        trigger=daily_trigger,
         id="daily_fusion_pulse_briefing",
         replace_existing=True,
         misfire_grace_time=3600,
     )
+
+    weekly_trigger = CronTrigger(
+        day_of_week=settings.weekly_cron_day,
+        hour=settings.weekly_cron_hour,
+        minute=settings.weekly_cron_minute,
+        timezone=tz,
+    )
+    _scheduler.add_job(
+        _scheduled_briefing_job,
+        trigger=weekly_trigger,
+        id="weekly_sunday_fusion_pulse_briefing",
+        replace_existing=True,
+        misfire_grace_time=3600,
+    )
+
     _scheduler.start()
     logger.info(
-        "Scheduled daily Fusion Pulse briefing at %02d:%02d (%s)",
+        "Scheduled Fusion Pulse briefings: daily %02d:%02d and weekly %s %02d:%02d (%s)",
         settings.cron_hour,
         settings.cron_minute,
+        settings.weekly_cron_day,
+        settings.weekly_cron_hour,
+        settings.weekly_cron_minute,
         tz,
     )
     return _scheduler

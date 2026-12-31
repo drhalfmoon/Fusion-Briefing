@@ -27,6 +27,12 @@ services:
         value: "8"
       - key: CRON_MINUTE
         value: "0"
+      - key: WEEKLY_CRON_DAY
+        value: sun
+      - key: WEEKLY_CRON_HOUR
+        value: "20"
+      - key: WEEKLY_CRON_MINUTE
+        value: "0"
       - key: TIMEZONE
         value: America/New_York
       - key: LOOKBACK_HOURS
